@@ -16,11 +16,12 @@ const taskSchema = new mongoose.Schema(
     },
     assigned_to: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User", 
-      required: true,
-    },
+      ref: "User",
+      required: false,
+      default: null,
+    }
   },
-  { timestamps: true } 
+  { timestamps: true }
 );
 
 module.exports = mongoose.model("Task", taskSchema);

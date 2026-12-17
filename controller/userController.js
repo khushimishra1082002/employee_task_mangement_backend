@@ -2,11 +2,10 @@ const User = require("../models/user");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 
-
 const getAllUsersController = async (req, res) => {
   try {
     const totalUsers = await User.countDocuments();
-    const users = await User.find();
+    const users = await User.find().select("-password")
 
     res.json({
       total_Users: totalUsers,
@@ -69,7 +68,6 @@ const addUserController = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
-
 
 const deleteUserController = async (req, res) => {
   try {
